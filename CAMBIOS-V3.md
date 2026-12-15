@@ -41,3 +41,10 @@ npm run dev
 ```
 
 Necesita su archivo `.env` con `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`, igual que la versión anterior. Si `npm install` muestra un error de dependencias, use `npm install --legacy-peer-deps`.
+
+## Segunda ronda de cambios
+
+- Se quitó el enlace "Ver todas las categorías" del mosaico (llevaba a una página vacía).
+- Cierre de la página: nuevo texto ("Quiero mi marca así") y botón "Cuéntame tu proyecto" que abre WhatsApp. Los textos ahora están en el código; la imagen de fondo sigue viniendo del panel.
+- Marcas: franja con dos filas de logos pequeños en movimiento. Los logos y su orden se siguen editando desde el panel /admin (un enlace por línea; el orden de la lista es el orden en pantalla).
+- Contacto: página simplificada, un solo botón de WhatsApp, correo, teléfono e Instagram. Se quitaron Facebook, las etiquetas técnicas y la nota del paquete. El nombre y la presentación ahora están en el código.

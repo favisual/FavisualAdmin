@@ -20,6 +20,51 @@ function getLogoLabel(url, index) {
   }
 }
 
+const MIN_ITEMS_PER_HALF = 20;
+
+// Repite los logos hasta llenar el ancho y deja la lista lista para un bucle continuo.
+function buildHalf(logos, offset = 0) {
+  const rotated = logos.map((_, i) => logos[(i + offset) % logos.length]);
+  const half = [];
+  while (half.length < MIN_ITEMS_PER_HALF) {
+    half.push(...rotated);
+  }
+  return half;
+}
+
+function MarqueeRow({ logos, reverse = false, offset = 0, label }) {
+  const half = buildHalf(logos, offset);
+  const duration = Math.max(40, half.length * 4);
+
+  return (
+    <div className="brand-marquee relative overflow-hidden" aria-label={label}>
+      <div
+        className={`brand-marquee-track flex w-max items-center ${reverse ? "brand-marquee-reverse" : ""}`}
+        style={{ animationDuration: `${duration}s` }}
+      >
+        {[0, 1].map((copy) => (
+          <div key={copy} className="flex shrink-0 items-center gap-8 pr-8 md:gap-12 md:pr-12" aria-hidden={copy === 1}>
+            {half.map((logo, index) => (
+              <div
+                key={`${copy}-${index}`}
+                className="brand-logo group flex h-14 w-14 shrink-0 items-center justify-center rounded-full md:h-16 md:w-16"
+              >
+                <img
+                  src={logo}
+                  alt={copy === 0 ? getLogoLabel(logo, index) : ""}
+                  className="h-full w-full rounded-full object-cover"
+                  loading="lazy"
+                  draggable="false"
+                />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function BrandLogosSection() {
   const { homeSettings } = useGallery();
   const brandLogos = homeSettings?.brandLogos;
@@ -29,44 +74,23 @@ export default function BrandLogosSection() {
     return null;
   }
 
+  const title = brandLogos?.title || "Marcas con las que he trabajado";
+
   return (
-    <section className="relative overflow-hidden bg-neutral-950 py-24 text-white">
+    <section className="relative overflow-hidden bg-neutral-950 py-16 text-white md:py-20">
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-[10%] top-12 h-56 w-56 rounded-full bg-amber-400/10 blur-3xl" />
-        <div className="absolute right-[6%] top-24 h-64 w-64 rounded-full bg-cyan-400/10 blur-3xl" />
+        <div className="absolute left-1/2 top-1/2 h-48 w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-400/[0.07] blur-3xl" />
+      </div>
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-200/25 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-amber-200/25 to-transparent" />
+
+      <div className="relative mx-auto mb-10 w-full max-w-7xl px-4 md:mb-12">
+        <h2 className="max-w-xl text-2xl font-semibold leading-tight md:text-4xl">{title}</h2>
       </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-4">
-        <div className="grid gap-8 rounded-[2.25rem] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02),rgba(251,191,36,0.08))] p-6 md:p-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
-          <div>
-            <p className="text-xs uppercase tracking-[0.35em] text-white/45">
-              Portafolio de marcas
-            </p>
-            <h2 className="mt-4 text-3xl font-semibold leading-tight md:text-5xl">
-              {brandLogos?.title || "Marcas con las que he trabajado"}
-            </h2>
-            <p className="mt-5 max-w-xl text-base leading-7 text-white/65">
-              {brandLogos?.intro ||
-                "Una vitrina limpia para mostrar logos de clientes, aliados o marcas que ya confiaron en tu trabajo."}
-            </p>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {logos.map((logo, index) => (
-              <div
-                key={`${logo}-${index}`}
-                className="group flex min-h-28 items-center justify-center rounded-3xl border border-white/10 bg-black/20 px-6 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.06]"
-              >
-                <img
-                  src={logo}
-                  alt={getLogoLabel(logo, index)}
-                  className="max-h-12 w-full object-contain opacity-80 transition duration-300 group-hover:opacity-100"
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
+      <div className="brand-marquee-mask relative space-y-6 md:space-y-8">
+        <MarqueeRow logos={logos} label="Marcas" />
+        <MarqueeRow logos={logos} reverse offset={Math.floor(logos.length / 2)} label="Marcas" />
       </div>
     </section>
   );

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { NavLink } from "react-router-dom";
 import { FaArrowLeft, FaArrowRight, FaPlay, FaWhatsapp } from "react-icons/fa";
 import { useGallery } from "../context/GalleryContext";
 import { buildWhatsAppLink } from "../utils/whatsapp";
@@ -304,7 +303,6 @@ function PortfolioMosaic() {
     setOpenIndex(null);
   }, [filter]);
 
-  const activeGroup = groups.find((category) => category.slug === filter);
   const title = homeSettings?.categories?.title?.trim() || "Mi Trabajo";
 
   if (!loading && groups.length === 0) {
@@ -372,17 +370,6 @@ function PortfolioMosaic() {
             ))}
           </div>
         )}
-
-        {!loading ? (
-          <div className="mt-8 flex justify-end">
-            <NavLink
-              to={activeGroup ? `/categories/${activeGroup.slug}` : "/categories"}
-              className="text-sm tracking-wide text-neutral-400 transition hover:text-white"
-            >
-              {activeGroup ? `Ver toda la galería de ${activeGroup.name}` : "Ver todas las categorías"} →
-            </NavLink>
-          </div>
-        ) : null}
       </div>
 
       <Lightbox

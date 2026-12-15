@@ -1,10 +1,16 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { FaWhatsapp } from "react-icons/fa";
 import { useGallery } from "../context/GalleryContext";
+import { buildWhatsAppLink } from "../utils/whatsapp";
 
 export default function ParallaxFrame() {
-  const { homeSettings } = useGallery();
+  const { homeSettings, contact } = useGallery();
   const parallax = homeSettings?.parallax;
+  const whatsappHref = buildWhatsAppLink(
+    contact?.whatsapp,
+    "Hola, vi tu trabajo en la web y quiero contarte mi proyecto."
+  );
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -24,7 +30,7 @@ export default function ParallaxFrame() {
       <motion.div style={{ y: yImage }} className="absolute inset-0">
         <img
           src={parallax?.image || "/parallax.jpg"}
-          alt={parallax?.title || "Hero"}
+          alt="Marca de medicina estética"
           className="w-full h-full object-cover object-center"
         />
       </motion.div>
@@ -38,16 +44,19 @@ export default function ParallaxFrame() {
         className="relative z-20 flex flex-col items-center justify-center min-h-screen text-center text-white px-14"
       >
         <h1 className="text-4xl md:text-6xl font-bold drop-shadow-lg mb-6">
-          {parallax?.title || "Captura momentos inolvidables"}
+          Quiero mi marca así
         </h1>
         <p className="text-lg md:text-xl mb-8 drop-shadow-md max-w-xl">
-          {parallax?.intro || "Fotografia profesional para marcas, eventos y personas que buscan calidad."}
+          Video y fotografía para marcas de moda y medicina estética. Contenido que se ve como lo que tu marca vale.
         </p>
         <a
-          href={parallax?.ctaHref || "/contacto"}
-          className="bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-neutral-200 transition"
+          href={whatsappHref}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-neutral-200 transition"
         >
-          {parallax?.ctaLabel || "Reserva tu sesion"}
+          <FaWhatsapp className="text-emerald-600" />
+          Cuéntame tu proyecto
         </a>
       </motion.div>
     </section>
