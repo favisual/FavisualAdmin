@@ -1,9 +1,24 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { FaWhatsapp } from "react-icons/fa";
 import { useGallery } from "../context/GalleryContext";
+import { buildWhatsAppLink } from "../utils/whatsapp";
+
+const HERO_WHATSAPP_MESSAGE =
+    "Hola, vi tu trabajo en la web y quiero agendar una sesión de contenido para mi marca.";
+
+function scrollToPortfolio(event) {
+    const target = document.getElementById("portafolio");
+    if (!target) {
+        return;
+    }
+    event.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 function Hero() {
-    const { homeSettings, loading } = useGallery();
+    const { homeSettings, contact, loading } = useGallery();
+    const whatsappHref = buildWhatsAppLink(contact?.whatsapp, HERO_WHATSAPP_MESSAGE);
     const hero = homeSettings?.hero;
     const images = hero?.images?.length ? hero.images : [hero?.image].filter(Boolean);
     const [index, setIndex] = useState(0);
@@ -66,32 +81,35 @@ function Hero() {
                 <div className="absolute inset-0 bg-black/35" />
 
                 <div className="absolute inset-0 ml-auto flex w-11/12 items-end justify-center py-24 text-white sm:py-28 lg:w-11/12 lg:py-36">
-                    <div className="grid w-full max-w-sm gap-4 sm:max-w-lg lg:w-2/7 lg:max-w-none">
+                    <div className="grid w-full max-w-sm gap-4 sm:max-w-lg lg:w-2/5 lg:max-w-none">
                         {!loading ? (
                             <>
                                 <p className="text-3xl leading-tight sm:text-4xl lg:text-5xl">
                                     {hero?.title || "Agenda tu sesion de contenido"}
                                 </p>
+                                <p className="max-w-md text-sm leading-6 text-white/80 sm:text-base">
+                                    Dirección audiovisual y fotografía para marcas de moda y
+                                    medicina estética en Medellín.
+                                </p>
                                 <div className="flex flex-wrap items-center gap-3">
                                     <a
-                                        href={hero?.ctaHref || "/contacto"}
+                                        href={whatsappHref}
+                                        target="_blank"
+                                        rel="noreferrer"
                                         className="group relative inline-flex w-fit items-center gap-2.5 self-start overflow-hidden rounded-full border border-amber-200/40 bg-[linear-gradient(135deg,rgba(255,248,235,0.96),rgba(245,196,108,0.92))] px-6 py-2.5 text-base font-semibold text-neutral-950 shadow-[0_18px_45px_rgba(191,134,37,0.28)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_55px_rgba(191,134,37,0.36)] sm:gap-3 sm:px-8 sm:py-3 sm:text-xl"
                                     >
                                         <span className="absolute inset-0 bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.45),transparent)] translate-x-[-120%] transition duration-700 group-hover:translate-x-[120%]" />
-                                        <span className="relative">{hero?.ctaLabel || "Ahora"}</span>
-                                        <span className="relative text-base transition-transform duration-300 group-hover:translate-x-1 sm:text-lg">
-                                            →
-                                        </span>
+                                        <FaWhatsapp className="relative text-xl sm:text-2xl" aria-hidden="true" />
+                                        <span className="relative">Escríbeme ahora</span>
                                     </a>
-                                    {secondaryCtaLabel && secondaryCtaHref ? (
-                                        <a
-                                            href={secondaryCtaHref}
-                                            className="inline-flex w-fit items-center gap-2 self-start rounded-full border border-white/20 bg-black/20 px-6 py-2.5 text-base font-semibold text-white backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/10 sm:px-8 sm:py-3 sm:text-lg"
-                                        >
-                                            <span>{secondaryCtaLabel}</span>
-                                            <span className="text-sm text-white/75">+</span>
-                                        </a>
-                                    ) : null}
+                                    <a
+                                        href="#portafolio"
+                                        onClick={scrollToPortfolio}
+                                        className="inline-flex w-fit items-center gap-2 self-start rounded-full border border-white/20 bg-black/20 px-6 py-2.5 text-base font-semibold text-white backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/10 sm:px-8 sm:py-3 sm:text-lg"
+                                    >
+                                        <span>{secondaryCtaLabel || "Mi trabajo"}</span>
+                                        <span className="text-sm text-white/75" aria-hidden="true">↓</span>
+                                    </a>
                                 </div>
                             </>
                         ) : null}

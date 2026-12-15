@@ -1,19 +1,17 @@
-import CardsCategories from "../components/CardsCategories";
 import BrandLogosSection from "../components/BrandLogosSection";
 import Hero from "../components/Hero";
 import ParallaxFrame from "../components/ParallaxFrame";
-import PackageCTASection from "../components/PackageCTASection";
-import PriceCards from "../components/PriceCards";
+import PortfolioMosaic from "../components/PortfolioMosaic";
+import ServiceCards from "../components/ServiceCards";
 
 function Home() {
     return (
         <>
             <Hero />
-            <CardsCategories/>
+            <PortfolioMosaic />
             <ParallaxFrame />
             <BrandLogosSection />
-            <PriceCards />
-            <PackageCTASection />
+            <ServiceCards />
         </>
     )
 }
