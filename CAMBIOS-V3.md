@@ -48,3 +48,10 @@ Necesita su archivo `.env` con `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`, i
 - Cierre de la página: nuevo texto ("Quiero mi marca así") y botón "Cuéntame tu proyecto" que abre WhatsApp. Los textos ahora están en el código; la imagen de fondo sigue viniendo del panel.
 - Marcas: franja con dos filas de logos pequeños en movimiento. Los logos y su orden se siguen editando desde el panel /admin (un enlace por línea; el orden de la lista es el orden en pantalla).
 - Contacto: página simplificada, un solo botón de WhatsApp, correo, teléfono e Instagram. Se quitaron Facebook, las etiquetas técnicas y la nota del paquete. El nombre y la presentación ahora están en el código.
+
+## Tercera ronda: videos verticales
+
+- Al pasar el cursor sobre una pieza del mosaico, se abre sobre la cuadrícula en su proporción real (los reels son 9:16), sin recortes, y el video se reproduce. Las demás piezas se atenúan. Al sacar el cursor se cierra; al hacer clic se abre en pantalla completa.
+- La proporción se lee del propio video, así que también funciona con videos que no sean exactamente 9:16 y con fotos.
+- En el estado normal del mosaico se usan más piezas altas (1x2) y se evitan las anchas, que recortaban los videos verticales. El mosaico se acomoda sin huecos con cualquier cantidad de piezas.
+- En celular no cambia: tocar una pieza la abre en pantalla completa.
