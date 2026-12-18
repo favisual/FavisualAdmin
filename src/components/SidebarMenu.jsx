@@ -15,14 +15,13 @@ export default function MobileMenu() {
   const menuLinks = [
     { name: "Inicio", href: "/" },
     {
-      name: "Categorias",
+      name: "Categorías",
       submenu: categories.map((category) => ({
         name: category.name,
         href: `/categories/${category.slug}`,
       })),
     },
     { name: "Contacto", href: "/Contact" },
-    { name: "Admin", href: "/admin" },
   ];
 
   useEffect(() => {

@@ -55,3 +55,10 @@ Necesita su archivo `.env` con `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`, i
 - La proporción se lee del propio video, así que también funciona con videos que no sean exactamente 9:16 y con fotos.
 - En el estado normal del mosaico se usan más piezas altas (1x2) y se evitan las anchas, que recortaban los videos verticales. El mosaico se acomoda sin huecos con cualquier cantidad de piezas.
 - En celular no cambia: tocar una pieza la abre en pantalla completa.
+
+## Cuarta ronda: detalles de la primera impresión
+
+- El enlace "Admin" ya no aparece en el menú, en el menú del celular ni en el pie de página. El panel sigue entrando por la dirección /admin.
+- Pie de página nuevo: texto en español, año automático, botones de WhatsApp e Instagram.
+- Botón flotante de WhatsApp en celular y tableta (aparece al bajar un poco; no aparece en /Contact, /admin ni /login). En computador se mantiene la barra lateral.
+- Vista previa al compartir el enlace (WhatsApp, Instagram, Facebook, Google): título, descripción, imagen 1200x630 (public/og-image.jpg), idioma español y datos del negocio para buscadores. Asume que el dominio es https://favisual.co; si es otro, hay que cambiarlo en index.html.

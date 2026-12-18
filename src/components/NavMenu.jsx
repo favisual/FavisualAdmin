@@ -55,7 +55,6 @@ export default function NavMenu() {
                             </ul>
                         </li>
                         <li><NavLink to="/Contact" className="py-6 px-2">Contacto</NavLink></li>
-                        <li><NavLink to="/admin" className="py-6 px-2">Admin</NavLink></li>
                     </ul>
                 </nav>
                 <SidebarMenu />

@@ -8,6 +8,7 @@ import CategoryGallery from "./pages/CategoryGallery";
 import NavMenu from "./components/NavMenu";
 import SocialIcons from './components/SocialIcons';
 import Footer from "./components/Footer";
+import FloatingWhatsApp from "./components/FloatingWhatsApp";
 import AdminPage from "./pages/AdminPage";
 import Login from "./pages/Login";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -20,6 +21,7 @@ function App() {
             <>
                 <NavMenu />
                 <SocialIcons />
+                <FloatingWhatsApp />
                 <AnimatePresence mode="wait">
                     <Routes location={location} key={location.pathname}>
                         <Route
