@@ -480,7 +480,7 @@ function PortfolioMosaic() {
     };
   }, [hover, hoverItem, hoverAspect]);
 
-  const title = homeSettings?.categories?.title?.trim() || "Mi Trabajo";
+  const title = homeSettings?.categories?.title?.trim() || "Mi trabajo";
 
   if (!loading && groups.length === 0) {
     return null;

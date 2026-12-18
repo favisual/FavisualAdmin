@@ -70,8 +70,8 @@ function CategoryGallery() {
     return (
         <>
             <div>
-                <h2 className="text-white text-3xl font-semibold mb-6 capitalize text-center">
-                    {category?.name || "Categoria no encontrada"}
+                <h2 className="text-white text-3xl font-semibold mb-6 text-center">
+                    {category?.name || "Categoría no encontrada"}
                 </h2>
                 {category?.description ? (
                     <p className="text-center text-neutral-300 max-w-2xl mx-auto mb-8 px-4">
@@ -79,19 +79,19 @@ function CategoryGallery() {
                     </p>
                 ) : null}
                 {loading ? (
-                    <p className="text-center text-neutral-400">Cargando galeria...</p>
+                    <p className="text-center text-neutral-400">Cargando galería...</p>
                 ) : null}
                 {!loading && !category ? (
-                    <p className="text-center text-neutral-400">Esta categoria todavia no existe.</p>
+                    <p className="text-center text-neutral-400">Esta categoría todavía no existe.</p>
                 ) : null}
                 {!loading && category && mediaItems.length === 0 ? (
-                    <p className="text-center text-neutral-400 mb-8">Todavia no hay fotos o videos cargados aqui.</p>
+                    <p className="text-center text-neutral-400 mb-8">Todavía no hay fotos o videos cargados aquí.</p>
                 ) : null}
                 {!loading && mediaItems.length > 0 ? (
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 px-4">
                         <div className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-neutral-300">
                             <span className="text-white font-medium">
-                                Pagina {currentPage}
+                                Página {currentPage}
                             </span>
                             <span className="text-neutral-500">/</span>
                             <span>{totalPages}</span>

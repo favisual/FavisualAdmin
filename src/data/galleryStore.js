@@ -131,10 +131,10 @@ const defaultGalleryStore = {
   },
   homeSettings: {
     hero: {
-      title: "Agenda tu sesion de contenido",
+      title: "Agenda tu sesión de contenido",
       ctaLabel: "Ahora",
       ctaHref: "/contacto",
-      secondaryCtaLabel: "Ver categorias",
+      secondaryCtaLabel: "Ver categorías",
       secondaryCtaHref: "/categories",
       mediaType: "sequence",
       image: "/images/hero-bg01.webp",
@@ -142,7 +142,7 @@ const defaultGalleryStore = {
       video: "",
     },
     categories: {
-      title: "Explora el trabajo por linea visual",
+      title: "Explora el trabajo por línea visual",
     },
     brandLogos: {
       title: "Marcas con las que he trabajado",
@@ -152,7 +152,7 @@ const defaultGalleryStore = {
     parallax: {
       title: "Captura momentos inolvidables",
       intro: "Fotografia profesional para marcas, eventos y personas que buscan calidad.",
-      ctaLabel: "Reserva tu sesion",
+      ctaLabel: "Reserva tu sesión",
       ctaHref: "/contacto",
       image: "/parallax.jpg",
     },

@@ -9,12 +9,19 @@ function getLogoLabel(url, index) {
     const parsedUrl = new URL(url, "https://example.com");
     const fileName = parsedUrl.pathname.split("/").filter(Boolean).pop() || "";
     const baseName = fileName.replace(/\.[^.]+$/, "");
-    const readableName = baseName
+    const readableName = decodeURIComponent(baseName)
       .replace(/[-_]+/g, " ")
+      .replace(/^\d+\s*/, "")
+      .replace(/^logo\s+/i, "")
       .replace(/\s+/g, " ")
       .trim();
 
-    return readableName ? readableName.charAt(0).toUpperCase() + readableName.slice(1) : `Marca ${index + 1}`;
+    // Las capturas de pantalla no traen el nombre de la marca: mejor un texto neutro.
+    if (!readableName || /captura de pantalla|screenshot/i.test(readableName)) {
+      return "Marca cliente de FA Visual";
+    }
+
+    return `Logo de ${readableName.replace(/\b\p{L}/gu, (letter) => letter.toUpperCase())}`;
   } catch {
     return `Marca ${index + 1}`;
   }
