@@ -47,7 +47,7 @@ export default function ParallaxFrame() {
           Quiero mi marca así
         </h1>
         <p className="text-lg md:text-xl mb-8 drop-shadow-md max-w-xl">
-          Video y fotografía para marcas de moda y medicina estética. Contenido que se ve como lo que tu marca vale.
+          Video y fotografía para marcas de moda y medicina estética. Contenido que se ve como lo que su marca vale.
         </p>
         <a
           href={whatsappHref}
@@ -56,7 +56,7 @@ export default function ParallaxFrame() {
           className="inline-flex items-center gap-2 bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-neutral-200 transition"
         >
           <FaWhatsapp className="text-emerald-600" />
-          Cuéntame tu proyecto
+          Cuénteme su proyecto
         </a>
       </motion.div>
     </section>

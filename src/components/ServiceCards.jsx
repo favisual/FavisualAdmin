@@ -18,7 +18,7 @@ const services = [
       "Edición y colorización de cada pieza",
       "Reporte mensual",
     ],
-    button: "Cuéntame tu idea",
+    button: "Cuénteme su idea",
     message: "Hola, me interesa un plan de contenido continuo para mi marca. ¿Podemos conversar?",
   },
   {
@@ -28,14 +28,14 @@ const services = [
     theme: "amber",
     featured: true,
     description:
-      "Para el momento en que tu marca necesita impacto: una colección, una apertura o un servicio nuevo.",
+      "Para el momento en que su marca necesita impacto: una colección, una apertura o un servicio nuevo.",
     features: [
       "Concepto creativo y referentes visuales",
       "Fotografía y video con un mismo criterio",
       "Dirección de modelos y talentos",
       "Piezas listas para publicar y pautar",
     ],
-    button: "Cuéntame tu idea",
+    button: "Cuénteme su idea",
     message: "Hola, quiero producir un lanzamiento o campaña para mi marca. ¿Podemos conversar?",
   },
   {
@@ -50,9 +50,9 @@ const services = [
       "Una sesión de fotos o un reel",
       "Dirección de arte y luz en set",
       "Retoque y color profesional",
-      "Entrega lista para tus redes",
+      "Entrega lista para sus redes",
     ],
-    button: "Cuéntame tu idea",
+    button: "Cuénteme su idea",
     message: "Hola, tengo un proyecto puntual de foto o video y quiero cotizarlo. ¿Podemos conversar?",
   },
 ];
@@ -76,8 +76,8 @@ const themes = {
 };
 
 const steps = [
-  "Me escribes por WhatsApp y me cuentas qué necesitas.",
-  "Armamos juntos una propuesta a la medida de tu marca.",
+  "Me escribe por WhatsApp y me cuenta qué necesita.",
+  "Armamos juntos una propuesta a la medida de su marca.",
   "Planeamos, producimos y entregamos.",
 ];
 
@@ -119,7 +119,7 @@ function ServiceCard({ service, whatsapp }) {
         </div>
 
         <div className="mt-6 rounded-[1.6rem] border border-white/10 bg-black/25 px-5 py-5 backdrop-blur-sm">
-          <p className="text-[11px] uppercase tracking-[0.32em] text-white/45">Propuesta a tu medida</p>
+          <p className="text-[11px] uppercase tracking-[0.32em] text-white/45">Propuesta a su medida</p>
           <p className="mt-3 text-sm leading-6 text-white/75">{service.description}</p>
         </div>
 
@@ -167,13 +167,13 @@ export default function ServiceCards() {
       <div className="relative mx-auto w-full max-w-7xl px-4">
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div className="max-w-3xl">
-            <p className="text-xs uppercase tracking-[0.4em] text-white/45">Trabajo a tu medida</p>
+            <p className="text-xs uppercase tracking-[0.4em] text-white/45">Trabajo a su medida</p>
             <h2 className="mt-4 text-4xl font-semibold leading-tight md:text-5xl">
               Cada marca es distinta, cada propuesta también.
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-7 text-white/62">
-              No manejo tarifas fijas. Me cuentas qué necesitas, cuánto contenido buscas y para qué,
-              y armamos una propuesta pensada para tu marca.
+              No manejo tarifas fijas. Me cuenta qué necesita, cuánto contenido busca y para qué,
+              y armamos una propuesta pensada para su marca.
             </p>
           </div>
 
@@ -203,9 +203,9 @@ export default function ServiceCards() {
         <div className="mt-14 overflow-hidden rounded-[2.5rem] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.07),rgba(255,255,255,0.02),rgba(251,191,36,0.12))] p-7 md:p-10">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
-              <h3 className="text-2xl font-semibold md:text-3xl">¿Tu proyecto no encaja en ninguno?</h3>
+              <h3 className="text-2xl font-semibold md:text-3xl">¿Su proyecto no encaja en ninguno?</h3>
               <p className="mt-3 text-white/65">
-                Cuéntamelo igual. Lo armamos desde cero, con el formato y el tiempo que tu marca necesita.
+                Cuéntemelo igual. Lo armamos desde cero, con el formato y el tiempo que su marca necesita.
               </p>
             </div>
             <a
@@ -218,7 +218,7 @@ export default function ServiceCards() {
               className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-neutral-950 transition duration-300 hover:-translate-y-0.5 hover:bg-amber-100"
             >
               <FaWhatsapp className="text-lg" aria-hidden="true" />
-              Escríbeme por WhatsApp
+              Escríbame por WhatsApp
             </a>
           </div>
         </div>
