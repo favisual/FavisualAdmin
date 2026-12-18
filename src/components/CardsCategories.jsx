@@ -20,7 +20,7 @@ function CardsCategories() {
     return window.matchMedia("(min-width: 900px)").matches;
   });
   const sectionTitle =
-    homeSettings?.categories?.title?.trim() || "Explora el trabajo por linea visual";
+    homeSettings?.categories?.title?.trim() || "Explora el trabajo por línea visual";
   const canLoop = categories.length > 4;
   const progressPercentage = useMemo(() => {
     if (categories.length <= 1) {

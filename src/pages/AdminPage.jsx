@@ -49,7 +49,7 @@ const emptyHomeForm = {
   heroTitle: "",
   heroCtaLabel: "Ahora",
   heroCtaHref: "/contacto",
-  heroSecondaryCtaLabel: "Ver categorias",
+  heroSecondaryCtaLabel: "Ver categorías",
   heroSecondaryCtaHref: "/categories",
   heroMediaType: "sequence",
   heroImage: "",
@@ -61,7 +61,7 @@ const emptyHomeForm = {
   brandLogosText: "",
   parallaxTitle: "",
   parallaxIntro: "",
-  parallaxCtaLabel: "Reserva tu sesion",
+  parallaxCtaLabel: "Reserva tu sesión",
   parallaxCtaHref: "/contacto",
   parallaxImage: "",
   packageCtaTitle: "",
@@ -358,14 +358,14 @@ export default function AdminPage() {
       heroCtaLabel: homeSettings?.hero?.ctaLabel || "Ahora",
       heroCtaHref: homeSettings?.hero?.ctaHref || "/contacto",
       heroSecondaryCtaLabel:
-        homeSettings?.hero?.secondaryCtaLabel || "Ver categorias",
+        homeSettings?.hero?.secondaryCtaLabel || "Ver categorías",
       heroSecondaryCtaHref: homeSettings?.hero?.secondaryCtaHref || "/categories",
       heroMediaType: homeSettings?.hero?.mediaType || "sequence",
       heroImage: homeSettings?.hero?.image || "",
       heroImagesText: (homeSettings?.hero?.images || []).join("\n"),
       heroVideo: homeSettings?.hero?.video || "",
       categoriesTitle:
-        homeSettings?.categories?.title || "Explora el trabajo por linea visual",
+        homeSettings?.categories?.title || "Explora el trabajo por línea visual",
       brandLogosTitle:
         homeSettings?.brandLogos?.title || "Marcas con las que he trabajado",
       brandLogosIntro:
@@ -374,7 +374,7 @@ export default function AdminPage() {
       brandLogosText: (homeSettings?.brandLogos?.logos || []).join("\n"),
       parallaxTitle: homeSettings?.parallax?.title || "",
       parallaxIntro: homeSettings?.parallax?.intro || "",
-      parallaxCtaLabel: homeSettings?.parallax?.ctaLabel || "Reserva tu sesion",
+      parallaxCtaLabel: homeSettings?.parallax?.ctaLabel || "Reserva tu sesión",
       parallaxCtaHref: homeSettings?.parallax?.ctaHref || "/contacto",
       parallaxImage: homeSettings?.parallax?.image || "",
       packageCtaTitle: homeSettings?.packageCta?.title || "Arma tu paquete conmigo",
@@ -1031,10 +1031,10 @@ export default function AdminPage() {
       );
       await updateHomeSettings({
         hero: {
-          title: homeForm.heroTitle.trim() || "Agenda tu sesion de contenido",
+          title: homeForm.heroTitle.trim() || "Agenda tu sesión de contenido",
           ctaLabel: homeForm.heroCtaLabel.trim() || "Ahora",
           ctaHref: homeForm.heroCtaHref.trim() || "/contacto",
-          secondaryCtaLabel: homeForm.heroSecondaryCtaLabel.trim() || "Ver categorias",
+          secondaryCtaLabel: homeForm.heroSecondaryCtaLabel.trim() || "Ver categorías",
           secondaryCtaHref: homeForm.heroSecondaryCtaHref.trim() || "/categories",
           mediaType: homeForm.heroMediaType,
           image: homeForm.heroImage.trim(),
@@ -1043,7 +1043,7 @@ export default function AdminPage() {
         },
         categories: {
           title:
-            homeForm.categoriesTitle.trim() || "Explora el trabajo por linea visual",
+            homeForm.categoriesTitle.trim() || "Explora el trabajo por línea visual",
         },
         brandLogos: {
           title: homeForm.brandLogosTitle.trim() || "Marcas con las que he trabajado",
@@ -1057,7 +1057,7 @@ export default function AdminPage() {
           intro:
             homeForm.parallaxIntro.trim() ||
             "Fotografia profesional para marcas, eventos y personas que buscan calidad.",
-          ctaLabel: homeForm.parallaxCtaLabel.trim() || "Reserva tu sesion",
+          ctaLabel: homeForm.parallaxCtaLabel.trim() || "Reserva tu sesión",
           ctaHref: homeForm.parallaxCtaHref.trim() || "/contacto",
           image: homeForm.parallaxImage.trim(),
         },
@@ -2074,7 +2074,7 @@ export default function AdminPage() {
                         }))
                       }
                       className="mt-2 w-full rounded-2xl bg-neutral-950 border border-white/10 px-4 py-3"
-                      placeholder="Ver categorias"
+                      placeholder="Ver categorías"
                     />
                   </label>
                   <label className="block">
@@ -2279,7 +2279,7 @@ export default function AdminPage() {
                         }))
                       }
                       className="mt-2 w-full min-h-28 rounded-2xl bg-neutral-950 border border-white/10 px-4 py-3"
-                      placeholder="Explora el trabajo por linea visual"
+                      placeholder="Explora el trabajo por línea visual"
                     />
                   </label>
 

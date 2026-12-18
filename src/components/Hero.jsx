@@ -78,16 +78,16 @@ function Hero() {
                 ) : (
                     <div className="absolute inset-0 bg-neutral-950" />
                 )}
-                <div className="absolute inset-0 bg-black/35" />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,18,18,0.20)_0%,rgba(18,18,18,0.50)_45%,rgba(18,18,18,0.70)_100%)]" />
 
                 <div className="absolute inset-0 ml-auto flex w-11/12 items-end justify-center py-24 text-white sm:py-28 lg:w-11/12 lg:py-36">
                     <div className="grid w-full max-w-sm gap-4 sm:max-w-lg lg:w-2/5 lg:max-w-none">
                         {!loading ? (
                             <>
                                 <p className="text-3xl leading-tight sm:text-4xl lg:text-5xl">
-                                    {hero?.title || "Agenda tu sesion de contenido"}
+                                    {hero?.title || "Agenda tu sesión de contenido"}
                                 </p>
-                                <p className="max-w-md text-sm leading-6 text-white/80 sm:text-base">
+                                <p className="max-w-md text-sm leading-6 text-white sm:text-base">
                                     Dirección audiovisual y fotografía para marcas de moda y
                                     medicina estética en Medellín.
                                 </p>
