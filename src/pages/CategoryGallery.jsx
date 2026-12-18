@@ -85,7 +85,7 @@ function CategoryGallery() {
                     <p className="text-center text-neutral-400">Esta categoría todavía no existe.</p>
                 ) : null}
                 {!loading && category && mediaItems.length === 0 ? (
-                    <p className="text-center text-neutral-400 mb-8">Todavía no hay fotos o videos cargados aqui.</p>
+                    <p className="text-center text-neutral-400 mb-8">Todavía no hay fotos o videos cargados aquí.</p>
                 ) : null}
                 {!loading && mediaItems.length > 0 ? (
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 px-4">
