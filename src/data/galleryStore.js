@@ -152,7 +152,7 @@ const defaultGalleryStore = {
     parallax: {
       title: "Captura momentos inolvidables",
       intro: "Fotografia profesional para marcas, eventos y personas que buscan calidad.",
-      ctaLabel: "Reserve su sesión",
+      ctaLabel: "Agende su sesión",
       ctaHref: "/contacto",
       image: "/parallax.jpg",
     },

@@ -56,7 +56,7 @@ export default function ParallaxFrame() {
           className="inline-flex items-center gap-2 bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-neutral-200 transition"
         >
           <FaWhatsapp className="text-emerald-600" />
-          Cuénteme su proyecto
+          Agende su sesión
         </a>
       </motion.div>
     </section>

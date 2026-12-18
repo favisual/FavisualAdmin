@@ -100,7 +100,7 @@ function Hero() {
                                     >
                                         <span className="absolute inset-0 bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.45),transparent)] translate-x-[-120%] transition duration-700 group-hover:translate-x-[120%]" />
                                         <FaWhatsapp className="relative text-xl sm:text-2xl" aria-hidden="true" />
-                                        <span className="relative">Escríbame ahora</span>
+                                        <span className="relative">Agende su sesión</span>
                                     </a>
                                     <a
                                         href="#portafolio"
