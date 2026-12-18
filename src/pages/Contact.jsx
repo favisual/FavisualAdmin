@@ -126,7 +126,7 @@ function Contact() {
                       <FaWhatsapp className="text-2xl" />
                     </span>
                     <span className="min-w-0 text-base font-semibold text-white sm:text-lg">
-                      Escríbame por WhatsApp
+                      Agende su sesión
                     </span>
                   </span>
                   <span className="shrink-0 text-lg text-white/80 transition-transform group-hover:translate-x-1">→</span>

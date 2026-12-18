@@ -18,7 +18,7 @@ const services = [
       "Edición y colorización de cada pieza",
       "Reporte mensual",
     ],
-    button: "Cuénteme su idea",
+    button: "Agende su sesión",
     message: "Hola, me interesa un plan de contenido continuo para mi marca. ¿Podemos conversar?",
   },
   {
@@ -35,7 +35,7 @@ const services = [
       "Dirección de modelos y talentos",
       "Piezas listas para publicar y pautar",
     ],
-    button: "Cuénteme su idea",
+    button: "Agende su sesión",
     message: "Hola, quiero producir un lanzamiento o campaña para mi marca. ¿Podemos conversar?",
   },
   {
@@ -52,7 +52,7 @@ const services = [
       "Retoque y color profesional",
       "Entrega lista para sus redes",
     ],
-    button: "Cuénteme su idea",
+    button: "Agende su sesión",
     message: "Hola, tengo un proyecto puntual de foto o video y quiero cotizarlo. ¿Podemos conversar?",
   },
 ];
@@ -218,7 +218,7 @@ export default function ServiceCards() {
               className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-neutral-950 transition duration-300 hover:-translate-y-0.5 hover:bg-amber-100"
             >
               <FaWhatsapp className="text-lg" aria-hidden="true" />
-              Escríbame por WhatsApp
+              Agende su sesión
             </a>
           </div>
         </div>
