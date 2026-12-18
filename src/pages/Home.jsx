@@ -1,4 +1,5 @@
 import BrandLogosSection from "../components/BrandLogosSection";
+import ExperienceStats from "../components/ExperienceStats";
 import Hero from "../components/Hero";
 import ParallaxFrame from "../components/ParallaxFrame";
 import PortfolioMosaic from "../components/PortfolioMosaic";
@@ -10,6 +11,7 @@ function Home() {
             <Hero />
             <PortfolioMosaic />
             <ParallaxFrame />
+            <ExperienceStats />
             <BrandLogosSection />
             <ServiceCards />
         </>

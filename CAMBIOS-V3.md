@@ -62,3 +62,8 @@ Necesita su archivo `.env` con `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`, i
 - Pie de página nuevo: texto en español, año automático, botones de WhatsApp e Instagram.
 - Botón flotante de WhatsApp en celular y tableta (aparece al bajar un poco; no aparece en /Contact, /admin ni /login). En computador se mantiene la barra lateral.
 - Vista previa al compartir el enlace (WhatsApp, Instagram, Facebook, Google): título, descripción, imagen 1200x630 (public/og-image.jpg), idioma español y datos del negocio para buscadores. Asume que el dominio es https://favisual.co; si es otro, hay que cambiarlo en index.html.
+
+## Quinta ronda: trayectoria
+
+- Nueva franja de cifras antes de los logos: "7 años produciendo contenido", "+40 marcas atendidas", "+10.000 videos producidos". Los números cuentan hacia arriba una sola vez al llegar a ella (sin animación si el dispositivo pide menos movimiento).
+- Son estimaciones conservadoras a propósito: 7 años con dos agencias a la vez, unas 42 marcas en promedio, unos 10 videos mensuales por marca y una parte grabada por el equipo. Para cambiarlas, editar la lista STATS al inicio de src/components/ExperienceStats.jsx.
