@@ -1,10 +1,16 @@
 import { FaWhatsapp, FaInstagram, FaFacebookF } from "react-icons/fa";
 import { useGallery } from "../context/GalleryContext";
+import { buildWhatsAppLink } from "../utils/whatsapp";
 
 function SocialIcons() {
 	const { contact } = useGallery();
 	const socialLinks = [
-		{ href: contact?.whatsapp, icon: <FaWhatsapp className="text-white text-3xl" />, label: "WhatsApp" },
+		{
+			href: buildWhatsAppLink(
+				contact?.whatsapp,
+				"Hola, vi tu trabajo en la web y quiero contarte mi proyecto.",
+			),
+			icon: <FaWhatsapp className="text-white text-3xl" />, label: "WhatsApp" },
 		{ href: contact?.instagram, icon: <FaInstagram className="text-white text-3xl" />, label: "Instagram" },
 		{ href: contact?.facebook, icon: <FaFacebookF className="text-white text-3xl" />, label: "Facebook" },
 	].filter((item) => item.href);
