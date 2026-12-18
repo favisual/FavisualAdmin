@@ -110,9 +110,9 @@ function Contact() {
 
             <div className="relative min-w-0 p-5 sm:p-8 md:p-12 lg:p-14 xl:p-16">
               <div className="rounded-[1.75rem] border border-white/10 bg-black/20 p-5 backdrop-blur-sm sm:rounded-[2rem] sm:p-6 md:p-8">
-                <h2 className="text-xl font-semibold text-white sm:text-2xl">Cuéntame tu idea</h2>
+                <h2 className="text-xl font-semibold text-white sm:text-2xl">Cuénteme su idea</h2>
                 <p className="mt-2 text-sm leading-6 text-neutral-400">
-                  Escríbeme por WhatsApp y te respondo con una propuesta pensada para tu marca.
+                  Escríbame por WhatsApp y le respondo con una propuesta pensada para su marca.
                 </p>
 
                 <a
@@ -126,7 +126,7 @@ function Contact() {
                       <FaWhatsapp className="text-2xl" />
                     </span>
                     <span className="min-w-0 text-base font-semibold text-white sm:text-lg">
-                      Escríbeme por WhatsApp
+                      Escríbame por WhatsApp
                     </span>
                   </span>
                   <span className="shrink-0 text-lg text-white/80 transition-transform group-hover:translate-x-1">→</span>

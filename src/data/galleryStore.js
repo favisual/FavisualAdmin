@@ -120,7 +120,7 @@ const defaultGalleryStore = {
   ],
   contact: {
     title: "Contacto",
-    intro: "Hablemos de tu proyecto, tus paquetes o la produccion visual que necesitas.",
+    intro: "Hablemos de su proyecto, sus paquetes o la producción visual que necesita.",
     photoUrl: "",
     email: "hola@favisual.com",
     phone: "+57 300 000 0000",
@@ -131,7 +131,7 @@ const defaultGalleryStore = {
   },
   homeSettings: {
     hero: {
-      title: "Agenda tu sesión de contenido",
+      title: "Agende su sesión de contenido",
       ctaLabel: "Ahora",
       ctaHref: "/contacto",
       secondaryCtaLabel: "Ver categorías",
@@ -142,7 +142,7 @@ const defaultGalleryStore = {
       video: "",
     },
     categories: {
-      title: "Explora el trabajo por línea visual",
+      title: "Explore el trabajo por línea visual",
     },
     brandLogos: {
       title: "Marcas con las que he trabajado",
@@ -152,14 +152,14 @@ const defaultGalleryStore = {
     parallax: {
       title: "Captura momentos inolvidables",
       intro: "Fotografia profesional para marcas, eventos y personas que buscan calidad.",
-      ctaLabel: "Reserva tu sesión",
+      ctaLabel: "Reserve su sesión",
       ctaHref: "/contacto",
       image: "/parallax.jpg",
     },
     packageCta: {
-      title: "Arma tu paquete conmigo",
+      title: "Arme su paquete conmigo",
       intro:
-        "Creamos una propuesta visual a tu medida para que tu marca mantenga una imagen clara, elegante y coherente.",
+        "Creamos una propuesta visual a su medida para que su marca mantenga una imagen clara, elegante y coherente.",
       ctaLabel: "Quiero mi paquete",
       ctaHref: "/contacto",
     },

@@ -85,7 +85,7 @@ function Hero() {
                         {!loading ? (
                             <>
                                 <p className="text-3xl leading-tight sm:text-4xl lg:text-5xl">
-                                    {hero?.title || "Agenda tu sesión de contenido"}
+                                    {hero?.title || "Agende su sesión de contenido"}
                                 </p>
                                 <p className="max-w-md text-sm leading-6 text-white sm:text-base">
                                     Dirección audiovisual y fotografía para marcas de moda y
@@ -100,7 +100,7 @@ function Hero() {
                                     >
                                         <span className="absolute inset-0 bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.45),transparent)] translate-x-[-120%] transition duration-700 group-hover:translate-x-[120%]" />
                                         <FaWhatsapp className="relative text-xl sm:text-2xl" aria-hidden="true" />
-                                        <span className="relative">Escríbeme ahora</span>
+                                        <span className="relative">Escríbame ahora</span>
                                     </a>
                                     <a
                                         href="#portafolio"

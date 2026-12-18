@@ -495,8 +495,8 @@ function PortfolioMosaic() {
             <h2 className="max-w-2xl text-3xl font-semibold text-white md:text-5xl">{title}</h2>
             <p className="mt-4 max-w-xl text-neutral-400">
               {canHover
-                ? "Reels y fotografía de marcas reales. Pasa el cursor sobre un reel para verlo en movimiento y en su formato real, o haz clic para verlo en pantalla completa."
-                : "Reels y fotografía de marcas reales. Toca cualquier pieza para verla completa."}
+                ? "Reels y fotografía de marcas reales. Pase el cursor sobre un reel para verlo en movimiento y en su formato real, o haga clic para verlo en pantalla completa."
+                : "Reels y fotografía de marcas reales. Toque cualquier pieza para verla completa."}
             </p>
           </div>
 
