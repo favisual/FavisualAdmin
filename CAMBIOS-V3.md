@@ -72,6 +72,6 @@ Necesita su archivo `.env` con `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`, i
 
 - Imágenes: Netlify entrega una versión reducida de cada foto (`netlify.toml`, `src/utils/images.js`, `src/components/SmartImage.jsx`). Los originales no cambian y las fotos nuevas del panel también se reducen solas. Si falla, se muestra la original.
 - Portada: nuevo titular "Contenido que se ve como lo que su marca vale". Si se escribe otro título en /admin, ese manda.
-- Cifras fijas (sin conteo), una sola fila de logos y servicios en el dorado de la marca.
+- Cifras fijas (sin conteo), una sola fila de logos y un color por servicio (zafiro, champán y amatista).
 - Mensajes de WhatsApp en "usted".
 - Google: título y descripción por página, `robots.txt`, `sitemap.xml` y página de error propia.

@@ -6,6 +6,7 @@ import { buildWhatsAppLink } from "../utils/whatsapp";
 const services = [
   {
     id: "continuo",
+    theme: "sapphire",
     tag: "Mensual",
     title: "Contenido continuo",
     featured: false,
@@ -22,6 +23,7 @@ const services = [
   },
   {
     id: "campanas",
+    theme: "champagne",
     tag: "Campaña",
     title: "Lanzamientos y campañas",
     featured: true,
@@ -38,6 +40,7 @@ const services = [
   },
   {
     id: "puntual",
+    theme: "amethyst",
     tag: "Puntual",
     title: "Proyecto puntual",
     featured: false,
@@ -54,11 +57,29 @@ const services = [
   },
 ];
 
-// Un solo color para los tres servicios: el dorado de la marca.
-const theme = {
-  card: "border-amber-200/20 bg-[radial-gradient(circle_at_top,rgba(232,192,120,0.16),rgba(10,10,10,0.96)_42%,rgba(10,10,10,0.98))]",
-  accent: "from-[#FFF8EB] to-[#F5C46C]",
-  glow: "shadow-[0_30px_90px_rgba(232,192,120,0.10)]",
+// Un color por servicio para diferenciarlos, en tonos de joya: zafiro, champán y amatista.
+const themes = {
+  sapphire: {
+    card: "border-[#8FB4DC]/30 bg-[radial-gradient(circle_at_top,rgba(62,111,168,0.42),rgba(12,16,24,0.97)_52%,rgba(10,10,10,0.98))]",
+    accent: "from-[#E3EEFA] via-[#A9C7E8] to-[#5F8FC4]",
+    label: "text-[#A9C7E8]",
+    tag: "border-[#8FB4DC]/35 bg-[#8FB4DC]/10 text-[#C9DDF2]",
+    glow: "shadow-[0_30px_90px_rgba(62,111,168,0.24)]",
+  },
+  champagne: {
+    card: "border-[#E8C078]/30 bg-[radial-gradient(circle_at_top,rgba(232,192,120,0.30),rgba(20,16,10,0.97)_50%,rgba(10,10,10,0.98))]",
+    accent: "from-[#FFF8EB] via-[#F0D29A] to-[#D9A651]",
+    label: "text-[#E8C078]",
+    tag: "border-[#E8C078]/35 bg-[#E8C078]/10 text-[#F3DDB3]",
+    glow: "shadow-[0_30px_90px_rgba(232,192,120,0.20)]",
+  },
+  amethyst: {
+    card: "border-[#B79AD9]/30 bg-[radial-gradient(circle_at_top,rgba(118,79,163,0.42),rgba(18,13,24,0.97)_52%,rgba(10,10,10,0.98))]",
+    accent: "from-[#F1E8FA] via-[#CDB4E8] to-[#9168C0]",
+    label: "text-[#CDB4E8]",
+    tag: "border-[#B79AD9]/35 bg-[#B79AD9]/10 text-[#E0D0F2]",
+    glow: "shadow-[0_30px_90px_rgba(118,79,163,0.24)]",
+  },
 };
 
 const steps = [
@@ -68,6 +89,7 @@ const steps = [
 ];
 
 function ServiceCard({ service, whatsapp }) {
+  const theme = themes[service.theme];
   const href = buildWhatsAppLink(whatsapp, service.message);
 
   return (
@@ -94,11 +116,11 @@ function ServiceCard({ service, whatsapp }) {
               <img className="w-9" src={logo} alt="FA Visual" />
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-[0.35em] text-white/45">Servicio</p>
+              <p className={`text-[11px] uppercase tracking-[0.35em] ${theme.label}`}>Servicio</p>
               <h3 className="mt-2 text-2xl font-semibold leading-none">{service.title}</h3>
             </div>
           </div>
-          <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.3em] text-white/65">
+          <span className={`shrink-0 rounded-full border px-3 py-1 text-[11px] uppercase tracking-[0.3em] ${theme.tag}`}>
             {service.tag}
           </span>
         </div>
