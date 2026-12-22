@@ -3,8 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
 import { useGallery } from "../context/GalleryContext";
 import { buildWhatsAppLink } from "../utils/whatsapp";
-import { useMobileHero } from "../utils/useMobileHero";
-import { MobileHeroVideo, SoundButton } from "./MobileHeroVideo";
+import { useHeroVideo } from "../utils/useHeroVideo";
+import { HeroVideo, SoundButton } from "./HeroVideo";
 
 const HERO_WHATSAPP_MESSAGE =
     "Hola, vi su trabajo en la web y quiero agendar una sesión de contenido para mi marca.";
@@ -23,7 +23,7 @@ function scrollToPortfolio(event) {
 
 function Hero() {
     const { homeSettings, contact, loading } = useGallery();
-    const mobileHero = useMobileHero();
+    const heroVideo = useHeroVideo();
     const whatsappHref = buildWhatsAppLink(contact?.whatsapp, HERO_WHATSAPP_MESSAGE);
     const hero = homeSettings?.hero;
     const images = hero?.images?.length ? hero.images : [hero?.image].filter(Boolean);
@@ -60,11 +60,12 @@ function Hero() {
     return (
         <>
             <div className="relative h-screen overflow-hidden -mt-36 lg:-mt-34">
-                {mobileHero.active ? (
-                    <MobileHeroVideo
-                        videoRef={mobileHero.videoRef}
-                        muted={mobileHero.muted}
-                        onError={mobileHero.onError}
+                {heroVideo.active ? (
+                    <HeroVideo
+                        videoRef={heroVideo.videoRef}
+                        wide={heroVideo.wide}
+                        muted={heroVideo.muted}
+                        onError={heroVideo.onError}
                     />
                 ) : !loading && mediaType === "video" && hero?.video ? (
                     <video
@@ -92,14 +93,18 @@ function Hero() {
                 ) : (
                     <div className="absolute inset-0 bg-neutral-950" />
                 )}
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,18,18,0.20)_0%,rgba(18,18,18,0.50)_45%,rgba(18,18,18,0.70)_100%)]" />
+                <div
+                    className={`absolute inset-0 ${heroVideo.wide
+                        ? "bg-[linear-gradient(90deg,rgba(18,18,18,0.72)_0%,rgba(18,18,18,0.50)_42%,rgba(18,18,18,0.05)_66%),linear-gradient(180deg,rgba(18,18,18,0.35)_0%,transparent_22%)]"
+                        : "bg-[linear-gradient(180deg,rgba(18,18,18,0.20)_0%,rgba(18,18,18,0.50)_45%,rgba(18,18,18,0.70)_100%)]"}`}
+                />
 
-                <div className="absolute inset-0 ml-auto flex w-11/12 items-end justify-center py-24 text-white sm:py-28 lg:w-11/12 lg:py-36">
-                    <div className="grid w-full max-w-sm gap-4 sm:max-w-lg lg:w-2/5 lg:max-w-none">
+                <div className={`absolute inset-0 ml-auto flex w-11/12 ${heroVideo.wide ? "items-center justify-start [@media(max-height:500px)]:items-end [@media(max-height:500px)]:py-2" : "items-end justify-center"} py-24 text-white sm:py-28 lg:w-11/12 lg:py-36`}>
+                    <div className="grid w-full max-w-sm gap-4 [@media(max-height:500px)]:gap-2.5 sm:max-w-lg lg:w-2/5 lg:max-w-none">
                         {!loading ? (
                             <>
                                 <motion.h1
-                                    className="text-balance text-3xl leading-tight sm:text-4xl lg:text-5xl"
+                                    className="text-balance text-3xl leading-tight sm:text-4xl lg:text-5xl [@media(max-height:500px)]:text-2xl"
                                     initial={{ opacity: 0, y: 18 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.7, ease: "easeOut" }}
@@ -130,8 +135,8 @@ function Hero() {
                                         <span className="text-sm text-white/75" aria-hidden="true">↓</span>
                                     </a>
                                 </div>
-                                {mobileHero.active ? (
-                                    <SoundButton muted={mobileHero.muted} onToggle={mobileHero.toggleSound} />
+                                {heroVideo.active ? (
+                                    <SoundButton muted={heroVideo.muted} onToggle={heroVideo.toggleSound} />
                                 ) : null}
                             </>
                         ) : null}

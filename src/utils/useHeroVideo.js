@@ -1,21 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 
-// Solo celulares en vertical: en tableta y computador el video vertical se
-// recortaría demasiado.
-const QUERY = "(max-width: 767px) and (orientation: portrait)";
+// Pantalla ancha: computador, televisor o tableta y celular acostados.
+const WIDE_QUERY = "(min-aspect-ratio: 1/1)";
 
-export function useMobileHero() {
-    const [isMobile, setIsMobile] = useState(() => window.matchMedia(QUERY).matches);
+export function useHeroVideo() {
+    const [wide, setWide] = useState(() => window.matchMedia(WIDE_QUERY).matches);
     const [failed, setFailed] = useState(false);
     const [muted, setMuted] = useState(true);
     const videoRef = useRef(null);
 
     useEffect(() => {
-        const media = window.matchMedia(QUERY);
-        const update = () => {
-            setIsMobile(media.matches);
-            setMuted(true);
-        };
+        const media = window.matchMedia(WIDE_QUERY);
+        const update = () => setWide(media.matches);
         media.addEventListener("change", update);
         return () => media.removeEventListener("change", update);
     }, []);
@@ -32,7 +28,8 @@ export function useMobileHero() {
     };
 
     return {
-        active: isMobile && !failed,
+        active: !failed,
+        wide: wide && !failed,
         videoRef,
         muted,
         toggleSound,
