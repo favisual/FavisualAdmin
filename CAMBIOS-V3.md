@@ -75,3 +75,9 @@ Necesita su archivo `.env` con `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`, i
 - Cifras fijas (sin conteo), una sola fila de logos y un color por servicio (zafiro, champán y amatista).
 - Mensajes de WhatsApp en "usted".
 - Google: título y descripción por página, `robots.txt`, `sitemap.xml` y página de error propia.
+
+## Séptima ronda: video vertical en la portada
+
+- En celular (pantalla vertical) la portada muestra `public/videos/hero-celular-v1.mp4`, con botón "Activar sonido". Arranca en silencio porque los celulares lo exigen, y se pausa al bajar. Si no carga, se muestra lo que haya en el panel.
+- En computador y tableta la portada sigue saliendo del panel /admin.
+- Para cambiar el video de celular: subir otro archivo con nombre nuevo y actualizar las rutas en `src/components/MobileHeroVideo.jsx`.

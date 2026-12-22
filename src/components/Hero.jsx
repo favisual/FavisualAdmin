@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
 import { useGallery } from "../context/GalleryContext";
 import { buildWhatsAppLink } from "../utils/whatsapp";
+import { useMobileHero } from "../utils/useMobileHero";
+import { MobileHeroVideo, SoundButton } from "./MobileHeroVideo";
 
 const HERO_WHATSAPP_MESSAGE =
     "Hola, vi su trabajo en la web y quiero agendar una sesión de contenido para mi marca.";
@@ -21,6 +23,7 @@ function scrollToPortfolio(event) {
 
 function Hero() {
     const { homeSettings, contact, loading } = useGallery();
+    const mobileHero = useMobileHero();
     const whatsappHref = buildWhatsAppLink(contact?.whatsapp, HERO_WHATSAPP_MESSAGE);
     const hero = homeSettings?.hero;
     const images = hero?.images?.length ? hero.images : [hero?.image].filter(Boolean);
@@ -57,7 +60,13 @@ function Hero() {
     return (
         <>
             <div className="relative h-screen overflow-hidden -mt-36 lg:-mt-34">
-                {!loading && mediaType === "video" && hero?.video ? (
+                {mobileHero.active ? (
+                    <MobileHeroVideo
+                        videoRef={mobileHero.videoRef}
+                        muted={mobileHero.muted}
+                        onError={mobileHero.onError}
+                    />
+                ) : !loading && mediaType === "video" && hero?.video ? (
                     <video
                         key={hero.video}
                         src={hero.video}
@@ -97,7 +106,7 @@ function Hero() {
                                 >
                                     {headline}
                                 </motion.h1>
-                                <p className="max-w-md text-sm leading-6 text-white sm:text-base">
+                                <p className="max-w-md pr-5 text-sm leading-6 text-white sm:pr-0 sm:text-base">
                                     Dirección audiovisual y fotografía para marcas de moda y
                                     medicina estética en Medellín.
                                 </p>
@@ -121,6 +130,9 @@ function Hero() {
                                         <span className="text-sm text-white/75" aria-hidden="true">↓</span>
                                     </a>
                                 </div>
+                                {mobileHero.active ? (
+                                    <SoundButton muted={mobileHero.muted} onToggle={mobileHero.toggleSound} />
+                                ) : null}
                             </>
                         ) : null}
                     </div>
