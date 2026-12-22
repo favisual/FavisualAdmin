@@ -1,0 +1,3 @@
+# Permite que Netlify reduzca las imágenes guardadas en Supabase (ver src/utils/images.js).
+[images]
+  remote_images = ["https://ogcgribzelyntfhzoswi\\.supabase\\.co/storage/v1/object/public/media/.*"]

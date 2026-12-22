@@ -5,7 +5,10 @@ import { useGallery } from "../context/GalleryContext";
 import { buildWhatsAppLink } from "../utils/whatsapp";
 
 const HERO_WHATSAPP_MESSAGE =
-    "Hola, vi tu trabajo en la web y quiero agendar una sesión de contenido para mi marca.";
+    "Hola, vi su trabajo en la web y quiero agendar una sesión de contenido para mi marca.";
+
+const HEADLINE = "Contenido que se ve como lo que su marca vale";
+const OLD_HEADLINE = "Agende su sesión de contenido";
 
 function scrollToPortfolio(event) {
     const target = document.getElementById("portafolio");
@@ -46,8 +49,10 @@ function Hero() {
         setIndex(0);
     }, [mediaType, hero?.image, hero?.video, images.length]);
 
+    // El título del panel /admin tiene prioridad, salvo que siga siendo el anterior.
+    const savedTitle = hero?.title?.trim();
+    const headline = savedTitle && savedTitle !== OLD_HEADLINE ? savedTitle : HEADLINE;
     const secondaryCtaLabel = hero?.secondaryCtaLabel?.trim();
-    const secondaryCtaHref = hero?.secondaryCtaHref?.trim();
 
     return (
         <>
@@ -84,9 +89,14 @@ function Hero() {
                     <div className="grid w-full max-w-sm gap-4 sm:max-w-lg lg:w-2/5 lg:max-w-none">
                         {!loading ? (
                             <>
-                                <p className="text-3xl leading-tight sm:text-4xl lg:text-5xl">
-                                    {hero?.title || "Agende su sesión de contenido"}
-                                </p>
+                                <motion.h1
+                                    className="text-balance text-3xl leading-tight sm:text-4xl lg:text-5xl"
+                                    initial={{ opacity: 0, y: 18 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.7, ease: "easeOut" }}
+                                >
+                                    {headline}
+                                </motion.h1>
                                 <p className="max-w-md text-sm leading-6 text-white sm:text-base">
                                     Dirección audiovisual y fotografía para marcas de moda y
                                     medicina estética en Medellín.

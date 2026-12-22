@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import { useGallery } from "../context/GalleryContext";
+import SmartImage from "./SmartImage";
 import { buildWhatsAppLink } from "../utils/whatsapp";
 
 export default function ParallaxFrame() {
@@ -9,7 +10,7 @@ export default function ParallaxFrame() {
   const parallax = homeSettings?.parallax;
   const whatsappHref = buildWhatsAppLink(
     contact?.whatsapp,
-    "Hola, vi tu trabajo en la web y quiero contarte mi proyecto."
+    "Hola, vi su trabajo en la web y quiero contarle mi proyecto."
   );
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -28,7 +29,9 @@ export default function ParallaxFrame() {
     <section ref={ref} className="relative max-h-screen w-full overflow-hidden bg-neutral-800">
       {/* Imagen con parallax */}
       <motion.div style={{ y: yImage }} className="absolute inset-0">
-        <img
+        <SmartImage
+          widths={[640, 1080, 1920]}
+          loading="lazy"
           src={parallax?.image || "/parallax.jpg"}
           alt="Marca de medicina estética"
           className="w-full h-full object-cover object-center"
@@ -43,11 +46,11 @@ export default function ParallaxFrame() {
         style={{ y: yText, opacity: opacityText }}
         className="relative z-20 flex flex-col items-center justify-center min-h-screen text-center text-white px-14"
       >
-        <h1 className="text-4xl md:text-6xl font-bold drop-shadow-lg mb-6">
+        <h2 className="text-4xl md:text-6xl font-bold drop-shadow-lg mb-6">
           Quiero mi marca así
-        </h1>
+        </h2>
         <p className="text-lg md:text-xl mb-8 drop-shadow-md max-w-xl">
-          Video y fotografía para marcas de moda y medicina estética. Contenido que se ve como lo que su marca vale.
+          Video y fotografía para marcas de moda y medicina estética, de la idea a la entrega.
         </p>
         <a
           href={whatsappHref}

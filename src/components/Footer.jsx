@@ -6,7 +6,7 @@ function Footer() {
 	const { contact } = useGallery();
 	const whatsappHref = buildWhatsAppLink(
 		contact?.whatsapp,
-		"Hola, vi tu trabajo en la web y quiero contarte mi proyecto.",
+		"Hola, vi su trabajo en la web y quiero contarle mi proyecto.",
 	);
 	const year = new Date().getFullYear();
 

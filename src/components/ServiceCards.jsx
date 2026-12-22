@@ -8,7 +8,6 @@ const services = [
     id: "continuo",
     tag: "Mensual",
     title: "Contenido continuo",
-    theme: "cyan",
     featured: false,
     description:
       "Para marcas que quieren verse constantes y profesionales todo el mes, sin tener que pensar en la producción.",
@@ -25,7 +24,6 @@ const services = [
     id: "campanas",
     tag: "Campaña",
     title: "Lanzamientos y campañas",
-    theme: "amber",
     featured: true,
     description:
       "Para el momento en que su marca necesita impacto: una colección, una apertura o un servicio nuevo.",
@@ -42,7 +40,6 @@ const services = [
     id: "puntual",
     tag: "Puntual",
     title: "Proyecto puntual",
-    theme: "violet",
     featured: false,
     description:
       "Para quien necesita una pieza o una sesión específica, con la misma dirección y la misma calidad.",
@@ -57,22 +54,11 @@ const services = [
   },
 ];
 
-const themes = {
-  cyan: {
-    card: "border-cyan-300/20 bg-[radial-gradient(circle_at_top,rgba(87,213,255,0.22),rgba(10,10,10,0.96)_44%,rgba(10,10,10,0.98))]",
-    accent: "from-cyan-200 via-sky-300 to-cyan-500",
-    glow: "shadow-[0_30px_90px_rgba(34,211,238,0.16)]",
-  },
-  amber: {
-    card: "border-amber-300/20 bg-[radial-gradient(circle_at_top,rgba(251,191,36,0.2),rgba(10,10,10,0.96)_42%,rgba(10,10,10,0.98))]",
-    accent: "from-amber-100 via-amber-300 to-orange-500",
-    glow: "shadow-[0_30px_90px_rgba(251,146,60,0.16)]",
-  },
-  violet: {
-    card: "border-fuchsia-300/20 bg-[radial-gradient(circle_at_top,rgba(214,120,255,0.2),rgba(10,10,10,0.96)_42%,rgba(10,10,10,0.98))]",
-    accent: "from-fuchsia-200 via-pink-300 to-fuchsia-500",
-    glow: "shadow-[0_34px_96px_rgba(217,70,239,0.18)]",
-  },
+// Un solo color para los tres servicios: el dorado de la marca.
+const theme = {
+  card: "border-amber-200/20 bg-[radial-gradient(circle_at_top,rgba(232,192,120,0.16),rgba(10,10,10,0.96)_42%,rgba(10,10,10,0.98))]",
+  accent: "from-[#FFF8EB] to-[#F5C46C]",
+  glow: "shadow-[0_30px_90px_rgba(232,192,120,0.10)]",
 };
 
 const steps = [
@@ -82,7 +68,6 @@ const steps = [
 ];
 
 function ServiceCard({ service, whatsapp }) {
-  const theme = themes[service.theme];
   const href = buildWhatsAppLink(whatsapp, service.message);
 
   return (
@@ -93,7 +78,7 @@ function ServiceCard({ service, whatsapp }) {
     >
       {service.featured ? (
         <>
-          <div className="pointer-events-none absolute -inset-[1px] rounded-[2rem] bg-[linear-gradient(110deg,rgba(255,255,255,0.12)_0%,rgba(255,233,220,0.98)_16%,rgba(251,113,133,0.84)_30%,rgba(255,252,248,0.96)_46%,rgba(251,191,36,0.94)_60%,rgba(249,115,22,0.9)_74%,rgba(255,214,205,0.98)_86%,rgba(255,255,255,0.12)_100%)] bg-[length:220%_220%] animate-[premiumBorder_4.2s_ease-in-out_infinite]" />
+          <div className="pointer-events-none absolute -inset-[1px] rounded-[2rem] bg-[linear-gradient(110deg,rgba(255,255,255,0.12)_0%,rgba(255,233,220,0.98)_16%,rgba(232,192,120,0.84)_30%,rgba(255,252,248,0.96)_46%,rgba(251,191,36,0.94)_60%,rgba(232,192,120,0.9)_74%,rgba(255,214,205,0.98)_86%,rgba(255,255,255,0.12)_100%)] bg-[length:220%_220%] animate-[premiumBorder_4.2s_ease-in-out_infinite]" />
           <div className="pointer-events-none absolute inset-[1px] rounded-[calc(2rem-1px)] bg-[linear-gradient(180deg,rgba(9,9,11,0.82),rgba(9,9,11,0.95))]" />
         </>
       ) : null}
@@ -103,7 +88,7 @@ function ServiceCard({ service, whatsapp }) {
       </div>
 
       <div className="relative flex h-full flex-col">
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
               <img className="w-9" src={logo} alt="FA Visual" />
@@ -160,7 +145,7 @@ export default function ServiceCards() {
     >
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-[8%] top-20 h-56 w-56 rounded-full bg-amber-400/12 blur-3xl" />
-        <div className="absolute right-[7%] top-36 h-64 w-64 rounded-full bg-cyan-400/10 blur-3xl" />
+        <div className="absolute right-[7%] top-36 h-64 w-64 rounded-full bg-amber-300/10 blur-3xl" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
       </div>
 
@@ -211,7 +196,7 @@ export default function ServiceCards() {
             <a
               href={buildWhatsAppLink(
                 whatsapp,
-                "Hola, tengo un proyecto distinto y quiero contarte qué necesito.",
+                "Hola, tengo un proyecto distinto y quiero contarle qué necesito.",
               )}
               target="_blank"
               rel="noreferrer"

@@ -1,4 +1,5 @@
 import { useGallery } from "../context/GalleryContext";
+import SmartImage from "./SmartImage";
 
 function getLogoLabel(url, index) {
   if (!url) {
@@ -30,23 +31,22 @@ function getLogoLabel(url, index) {
 const MIN_ITEMS_PER_HALF = 20;
 
 // Repite los logos hasta llenar el ancho y deja la lista lista para un bucle continuo.
-function buildHalf(logos, offset = 0) {
-  const rotated = logos.map((_, i) => logos[(i + offset) % logos.length]);
+function buildHalf(logos) {
   const half = [];
   while (half.length < MIN_ITEMS_PER_HALF) {
-    half.push(...rotated);
+    half.push(...logos);
   }
   return half;
 }
 
-function MarqueeRow({ logos, reverse = false, offset = 0, label }) {
-  const half = buildHalf(logos, offset);
-  const duration = Math.max(40, half.length * 4);
+function MarqueeRow({ logos, label }) {
+  const half = buildHalf(logos);
+  const duration = Math.max(40, half.length * 5);
 
   return (
     <div className="brand-marquee relative overflow-hidden" aria-label={label}>
       <div
-        className={`brand-marquee-track flex w-max items-center ${reverse ? "brand-marquee-reverse" : ""}`}
+        className="brand-marquee-track flex w-max items-center"
         style={{ animationDuration: `${duration}s` }}
       >
         {[0, 1].map((copy) => (
@@ -54,10 +54,12 @@ function MarqueeRow({ logos, reverse = false, offset = 0, label }) {
             {half.map((logo, index) => (
               <div
                 key={`${copy}-${index}`}
-                className="brand-logo group flex h-14 w-14 shrink-0 items-center justify-center rounded-full md:h-16 md:w-16"
+                className="brand-logo group flex h-16 w-16 shrink-0 items-center justify-center rounded-full md:h-20 md:w-20"
               >
-                <img
+                <SmartImage
                   src={logo}
+                  widths={[160, 240]}
+                  sizes="80px"
                   alt={copy === 0 ? getLogoLabel(logo, index) : ""}
                   className="h-full w-full rounded-full object-cover"
                   loading="lazy"
@@ -95,9 +97,8 @@ export default function BrandLogosSection() {
         <h2 className="max-w-xl text-2xl font-semibold leading-tight md:text-4xl">{title}</h2>
       </div>
 
-      <div className="brand-marquee-mask relative space-y-6 md:space-y-8">
+      <div className="brand-marquee-mask relative">
         <MarqueeRow logos={logos} label="Marcas" />
-        <MarqueeRow logos={logos} reverse offset={Math.floor(logos.length / 2)} label="Marcas" />
       </div>
     </section>
   );

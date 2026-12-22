@@ -10,6 +10,7 @@ import SocialIcons from './components/SocialIcons';
 import Footer from "./components/Footer";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
 import AdminPage from "./pages/AdminPage";
+import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -71,6 +72,7 @@ function App() {
                                 <Login />
                             }
                         />
+                        <Route path="*" element={<NotFound />} />
                     </Routes>
                 </AnimatePresence>
                 <Footer />

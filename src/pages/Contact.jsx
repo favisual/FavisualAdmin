@@ -1,4 +1,6 @@
 import { useGallery } from "../context/GalleryContext";
+import SmartImage from "../components/SmartImage";
+import { usePageMeta } from "../utils/usePageMeta";
 import { FaEnvelope, FaInstagram, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { buildWhatsAppLink } from "../utils/whatsapp";
@@ -56,11 +58,16 @@ function ContactRow({ icon, label, href, value, iconWrapperClassName = "bg-white
 }
 
 function Contact() {
+  usePageMeta({
+    title: "Contacto | Fabián Hernández, director audiovisual en Medellín",
+    description: "Escríbame por WhatsApp y le respondo con una propuesta de video y fotografía para su marca de moda o medicina estética.",
+    path: "/Contact",
+  });
   const { contact } = useGallery();
   const contactPhotoUrl = contact?.photoUrl || "/FaVisual.svg";
   const whatsappHref = buildWhatsAppLink(
     contact?.whatsapp,
-    "Hola, vi tu trabajo en la web y quiero contarte mi proyecto."
+    "Hola, vi su trabajo en la web y quiero contarle mi proyecto."
   );
   const instagramHandle = getInstagramHandle(contact?.instagram);
 
@@ -82,8 +89,10 @@ function Contact() {
             <div className="relative flex min-w-0 flex-col justify-center p-5 sm:p-8 md:p-12 lg:p-14 xl:p-16">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
                 <div className="h-24 w-24 shrink-0 rounded-full border border-white/15 bg-white/5 p-1 shadow-[0_18px_45px_rgba(0,0,0,0.35)] sm:h-28 sm:w-28">
-                  <img
+                  <SmartImage
                     src={contactPhotoUrl}
+                    widths={[240, 400]}
+                    sizes="112px"
                     alt="Fabián Hernández"
                     className="h-full w-full rounded-full object-cover"
                   />

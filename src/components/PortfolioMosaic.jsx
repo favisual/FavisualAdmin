@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FaArrowLeft, FaArrowRight, FaPlay, FaWhatsapp } from "react-icons/fa";
 import { useGallery } from "../context/GalleryContext";
+import SmartImage from "./SmartImage";
 import { buildWhatsAppLink } from "../utils/whatsapp";
 
 const COLUMNS = 4;
@@ -150,9 +151,9 @@ function Tile({ item, index, span, canHover, dimmed, onOpen, onHoverStart, onHov
       onClick={() => onOpen(index)}
       aria-label={`${isVideo ? "Ver reel" : "Ver foto"}${item.title ? `: ${item.title}` : ""} (${item.categoryName})`}
     >
-      <img
+      <SmartImage
         src={poster || "/images/Otras.jpg"}
-        alt=""
+        sizes={span.includes("col-span-2") ? "(min-width: 1024px) 640px, 100vw" : "(min-width: 1024px) 320px, 50vw"}
         loading="lazy"
         className="h-full w-full object-cover object-[50%_28%]"
       />
@@ -166,9 +167,9 @@ function Tile({ item, index, span, canHover, dimmed, onOpen, onHoverStart, onHov
       ) : null}
 
       <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/10 bg-white/10 px-4 py-3 backdrop-blur-md">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-white/60">{item.categoryName}</p>
+        <p className="text-[10px] uppercase tracking-[0.12em] text-white/60 sm:tracking-[0.3em]">{item.categoryName}</p>
         {item.title ? (
-          <p className="mt-1 truncate text-sm capitalize tracking-wide text-white">{item.title}</p>
+          <p className="mt-1 line-clamp-2 text-sm capitalize tracking-wide text-white">{item.title}</p>
         ) : null}
       </div>
     </motion.button>
@@ -196,9 +197,9 @@ function HoverPreview({ item, from, target, aspect, onAspect, onOpen, onEnter, o
       data-testid="hover-preview"
       data-aspect={aspect.toFixed(3)}
     >
-      <img
+      <SmartImage
         src={poster || "/images/Otras.jpg"}
-        alt=""
+        sizes="560px"
         className="absolute inset-0 h-full w-full object-contain"
         onLoad={(event) => {
           if (!isVideo) onAspect(event.currentTarget.naturalWidth / event.currentTarget.naturalHeight);
@@ -256,7 +257,7 @@ function Lightbox({ items, index, onClose, onMove, whatsapp }) {
   }, [item, onClose, onMove]);
 
   const message = item
-    ? `Hola, vi tu trabajo de ${item.categoryName} en la web y quiero algo así para mi marca.`
+    ? `Hola, vi su trabajo de ${item.categoryName} en la web y quiero algo así para mi marca.`
     : "";
 
   return (
@@ -287,9 +288,11 @@ function Lightbox({ items, index, onClose, onMove, whatsapp }) {
                 playsInline
               />
             ) : (
-              <img
+              <SmartImage
                 key={item.id}
                 src={item.src}
+                widths={[960, 1600]}
+                sizes="(min-width: 768px) 800px, 100vw"
                 alt={item.title || item.categoryName}
                 className="max-h-[72vh] w-auto max-w-full rounded-2xl shadow-2xl"
               />

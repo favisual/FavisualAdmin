@@ -8,7 +8,7 @@ function SocialIcons() {
 		{
 			href: buildWhatsAppLink(
 				contact?.whatsapp,
-				"Hola, vi tu trabajo en la web y quiero contarte mi proyecto.",
+				"Hola, vi su trabajo en la web y quiero contarle mi proyecto.",
 			),
 			icon: <FaWhatsapp className="text-white text-3xl" />, label: "WhatsApp" },
 		{ href: contact?.instagram, icon: <FaInstagram className="text-white text-3xl" />, label: "Instagram" },

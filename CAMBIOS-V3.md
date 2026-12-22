@@ -67,3 +67,11 @@ Necesita su archivo `.env` con `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`, i
 
 - Nueva franja de cifras antes de los logos: "7 años produciendo contenido", "+40 marcas atendidas", "+10.000 videos producidos". Los números cuentan hacia arriba una sola vez al llegar a ella (sin animación si el dispositivo pide menos movimiento).
 - Son estimaciones conservadoras a propósito: 7 años con dos agencias a la vez, unas 42 marcas en promedio, unos 10 videos mensuales por marca y una parte grabada por el equipo. Para cambiarlas, editar la lista STATS al inicio de src/components/ExperienceStats.jsx.
+
+## Sexta ronda: peso, portada y Google
+
+- Imágenes: Netlify entrega una versión reducida de cada foto (`netlify.toml`, `src/utils/images.js`, `src/components/SmartImage.jsx`). Los originales no cambian y las fotos nuevas del panel también se reducen solas. Si falla, se muestra la original.
+- Portada: nuevo titular "Contenido que se ve como lo que su marca vale". Si se escribe otro título en /admin, ese manda.
+- Cifras fijas (sin conteo), una sola fila de logos y servicios en el dorado de la marca.
+- Mensajes de WhatsApp en "usted".
+- Google: título y descripción por página, `robots.txt`, `sitemap.xml` y página de error propia.

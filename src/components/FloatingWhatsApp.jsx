@@ -28,7 +28,7 @@ export default function FloatingWhatsApp() {
 
   const href = buildWhatsAppLink(
     contact?.whatsapp,
-    "Hola, vi tu trabajo en la web y quiero contarte mi proyecto.",
+    "Hola, vi su trabajo en la web y quiero contarle mi proyecto.",
   );
 
   return (

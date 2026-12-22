@@ -2,6 +2,8 @@ import { useParams } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { findCategoryBySlug } from "../data/galleryStore";
+import SmartImage from "../components/SmartImage";
+import { usePageMeta } from "../utils/usePageMeta";
 import { useGallery } from "../context/GalleryContext";
 
 // Ícono de Play en SVG para superponer sobre los thumbnails de video
@@ -34,6 +36,13 @@ function CategoryGallery() {
     const { categorySlug } = useParams();
     const { categories, loading } = useGallery();
     const category = findCategoryBySlug(categories, categorySlug);
+    const name = category?.name || "Portafolio";
+    usePageMeta({
+        title: `${name}: video y fotografía en Medellín | FA Visual`,
+        description: category?.description || "Video y fotografía para marcas en Medellín. Vea el portafolio de FA Visual.",
+        path: `/categories/${categorySlug}`,
+        noindex: !loading && !category,
+    });
     const mediaItems = category?.items || [];
     const [currentPage, setCurrentPage] = useState(1);
 
@@ -70,9 +79,9 @@ function CategoryGallery() {
     return (
         <>
             <div>
-                <h2 className="text-white text-3xl font-semibold mb-6 text-center">
+                <h1 className="text-white text-3xl font-semibold mb-6 text-center">
                     {category?.name || "Categoría no encontrada"}
-                </h2>
+                </h1>
                 {category?.description ? (
                     <p className="text-center text-neutral-300 max-w-2xl mx-auto mb-8 px-4">
                         {category.description}
@@ -87,7 +96,7 @@ function CategoryGallery() {
                 {!loading && category && mediaItems.length === 0 ? (
                     <p className="text-center text-neutral-400 mb-8">Todavía no hay fotos o videos cargados aquí.</p>
                 ) : null}
-                {!loading && mediaItems.length > 0 ? (
+                {!loading && totalPages > 1 ? (
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 px-4">
                         <div className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-neutral-300">
                             <span className="text-white font-medium">
@@ -130,22 +139,24 @@ function CategoryGallery() {
                         >
                             {item.type === 'video' ? (
                                 <>
-                                    <motion.img
+                                    <SmartImage
                                         src={item.thumbnail || category.cover || "/images/Otras.jpg"}
                                         alt={item.title || `Thumbnail para ${item.src}`}
-                                        className="w-full h-auto object-cover"
-                                        whileHover={{ scale: 1.05 }}
+                                        className="w-full h-auto object-cover transition-transform duration-300 hover:scale-105"
+                                    sizes="(min-width: 768px) 25vw, 50vw"
+                                    loading="lazy"
                                     />
                                     <div className="absolute inset-0 flex items-center justify-center bg-black/20 pointer-events-none">
                                         <PlayIcon />
                                     </div>
                                 </>
                             ) : (
-                                <motion.img
+                                <SmartImage
                                     src={item.src}
                                     alt={item.title || category.name}
-                                    className="w-full h-auto object-cover"
-                                    whileHover={{ scale: 1.05 }}
+                                    className="w-full h-auto object-cover transition-transform duration-300 hover:scale-105"
+                                    sizes="(min-width: 768px) 25vw, 50vw"
+                                    loading="lazy"
                                 />
                             )}
                         </motion.div>
