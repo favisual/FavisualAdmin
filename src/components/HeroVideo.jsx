@@ -33,8 +33,9 @@ export function HeroVideo({ videoRef, wide, muted, onError }) {
         return () => observer.disconnect();
     }, [videoRef]);
 
-    // El fondo se dibuja en miniatura desde el mismo video: no descarga nada
-    // más y siempre va en el mismo cuadro.
+    // El fondo sale del mismo video reducido a unos pocos puntos y ampliado: se
+    // ve desenfocado sin usar el filtro blur, que traba los equipos modestos.
+    // Cada cuadro se mezcla con el anterior para que los cortes no parpadeen.
     useEffect(() => {
         const video = videoRef.current;
         const context = backdropRef.current?.getContext("2d");
@@ -42,10 +43,18 @@ export function HeroVideo({ videoRef, wide, muted, onError }) {
             return undefined;
         }
 
+        const tiny = document.createElement("canvas");
+        tiny.width = 6;
+        tiny.height = 10;
+        const tinyContext = tiny.getContext("2d");
+        context.imageSmoothingQuality = "high";
+
         let frame;
         const draw = () => {
             if (video.readyState >= 2) {
-                context.drawImage(video, 0, 0, 36, 64);
+                tinyContext.drawImage(video, 0, 0, 6, 10);
+                context.globalAlpha = 0.35;
+                context.drawImage(tiny, 0, 0, 72, 120);
             }
             frame = requestAnimationFrame(draw);
         };
@@ -58,10 +67,10 @@ export function HeroVideo({ videoRef, wide, muted, onError }) {
             {wide ? (
                 <canvas
                     ref={backdropRef}
-                    width="36"
-                    height="64"
+                    width="72"
+                    height="120"
                     aria-hidden="true"
-                    className="absolute inset-0 h-full w-full scale-125 object-cover opacity-55 blur-3xl"
+                    className="absolute inset-0 h-full w-full scale-110 object-cover opacity-55"
                 />
             ) : null}
             <video
