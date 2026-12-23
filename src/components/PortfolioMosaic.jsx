@@ -152,7 +152,7 @@ function Tile({ item, index, span, canHover, dimmed, onOpen, onHoverStart, onHov
       aria-label={`${isVideo ? "Ver reel" : "Ver foto"}${item.title ? `: ${item.title}` : ""} (${item.categoryName})`}
     >
       <SmartImage
-        src={poster || "/images/Otras.jpg"}
+        src={poster || "/images/portafolio/parallax.jpg"}
         sizes={span.includes("col-span-2") ? "(min-width: 1024px) 640px, 100vw" : "(min-width: 1024px) 320px, 50vw"}
         loading="lazy"
         className="h-full w-full object-cover object-[50%_28%]"
@@ -198,7 +198,7 @@ function HoverPreview({ item, from, target, aspect, onAspect, onOpen, onEnter, o
       data-aspect={aspect.toFixed(3)}
     >
       <SmartImage
-        src={poster || "/images/Otras.jpg"}
+        src={poster || "/images/portafolio/parallax.jpg"}
         sizes="560px"
         className="absolute inset-0 h-full w-full object-contain"
         onLoad={(event) => {

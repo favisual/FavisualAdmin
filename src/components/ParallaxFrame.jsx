@@ -32,7 +32,7 @@ export default function ParallaxFrame() {
         <SmartImage
           widths={[640, 1080, 1920]}
           loading="lazy"
-          src={parallax?.image || "/parallax.jpg"}
+          src={parallax?.image || "/images/portafolio/parallax.jpg"}
           alt="Marca de medicina estética"
           className="w-full h-full object-cover object-center"
         />

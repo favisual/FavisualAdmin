@@ -1700,7 +1700,7 @@ export default function AdminPage() {
               {paginatedMediaItems.map((item) => {
                 const previewSrc =
                   item.type === "video"
-                    ? item.thumbnail || selectedCategory?.cover || "/images/Otras.jpg"
+                    ? item.thumbnail || selectedCategory?.cover || "/images/portafolio/parallax.jpg"
                     : item.src;
 
                 return (

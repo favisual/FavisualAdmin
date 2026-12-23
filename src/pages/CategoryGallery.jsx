@@ -211,7 +211,7 @@ function CategoryGallery() {
                             className="group relative aspect-[9/16] w-[calc((100%-(var(--cols)-1)*var(--gap))/var(--cols)-0.5px)] overflow-hidden rounded-2xl bg-neutral-950 text-left"
                         >
                             <SmartImage
-                                src={(item.type === "video" ? item.thumbnail || item.categoryCover : item.src) || "/images/Otras.jpg"}
+                                src={(item.type === "video" ? item.thumbnail || item.categoryCover : item.src) || "/images/portafolio/parallax.jpg"}
                                 alt=""
                                 className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                                 sizes="(min-width: 1280px) 18vw, (min-width: 768px) 22vw, 45vw"
