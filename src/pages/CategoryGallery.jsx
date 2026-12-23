@@ -1,8 +1,10 @@
-import { useParams } from "react-router-dom";
-import { useEffect, useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useParams, useSearchParams } from "react-router-dom";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { FaWhatsapp } from "react-icons/fa";
 import { findCategoryBySlug } from "../data/galleryStore";
+import { Lightbox } from "../components/PortfolioMosaic";
 import SmartImage from "../components/SmartImage";
+import { buildWhatsAppLink } from "../utils/whatsapp";
 import { usePageMeta } from "../utils/usePageMeta";
 import { useGallery } from "../context/GalleryContext";
 
@@ -14,6 +16,42 @@ const PlayIcon = () => (
 );
 
 const ITEMS_PER_PAGE = 12;
+
+// Textos propios de cada categoría. Las que no están aquí usan el nombre y la
+// descripción que se escriben en el panel.
+const CATEGORY_COPY = {
+    m: {
+        headline: "Que sus pacientes conozcan su trabajo antes de la consulta",
+        intro: "Videos para médicos, clínicas y marcas de estética en Medellín. Me encargo de la idea, la grabación y la edición; usted recibe todo listo para publicar.",
+        message: "Hola, vi sus videos de medicina y estética y quiero contarle mi proyecto.",
+        closing: "¿Hablamos de los videos de su consultorio?",
+    },
+};
+
+// Identificador corto y legible para compartir una sola pieza: dr-juan-pablo-8ed3
+function itemKey(item) {
+    const slug = (item.title || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+    return [slug, String(item.id).slice(0, 4)].filter(Boolean).join("-");
+}
+
+function WhatsAppButton({ href, children }) {
+    return (
+        <a
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2.5 rounded-full bg-[linear-gradient(135deg,rgba(255,248,235,0.96),rgba(245,196,108,0.92))] px-7 py-3.5 text-base font-semibold text-neutral-950 transition hover:-translate-y-0.5"
+        >
+            <FaWhatsapp className="text-xl" aria-hidden="true" />
+            {children}
+        </a>
+    );
+}
 
 function buildVisiblePages(totalPages, currentPage) {
     if (totalPages <= 5) {
@@ -34,7 +72,7 @@ function buildVisiblePages(totalPages, currentPage) {
 
 function CategoryGallery() {
     const { categorySlug } = useParams();
-    const { categories, loading } = useGallery();
+    const { categories, contact, loading } = useGallery();
     const category = findCategoryBySlug(categories, categorySlug);
     const name = category?.name || "Portafolio";
     usePageMeta({
@@ -43,10 +81,29 @@ function CategoryGallery() {
         path: `/categories/${categorySlug}`,
         noindex: !loading && !category,
     });
-    const mediaItems = category?.items || [];
+    const mediaItems = useMemo(
+        () => (category?.items || []).map((item) => ({
+            ...item,
+            categoryName: category.name,
+            categoryCover: category.cover,
+        })),
+        [category]
+    );
+    const copy = CATEGORY_COPY[categorySlug];
+    const whatsappLink = buildWhatsAppLink(
+        contact?.whatsapp,
+        copy?.message || `Hola, vi su trabajo de ${name} en la web y quiero contarle mi proyecto.`
+    );
     const [currentPage, setCurrentPage] = useState(1);
 
-    const [selectedMedia, setSelectedMedia] = useState(null);
+    // La pieza abierta vive en la dirección (?video=...), así cada una se puede compartir.
+    const [searchParams, setSearchParams] = useSearchParams();
+    const openKey = searchParams.get("video");
+    const foundIndex = openKey ? mediaItems.findIndex((item) => itemKey(item) === openKey) : -1;
+    const openIndex = foundIndex === -1 ? null : foundIndex;
+    const shareUrl = openIndex === null
+        ? ""
+        : `${window.location.origin}/categories/${categorySlug}?video=${openKey}`;
 
     const totalPages = Math.max(1, Math.ceil(mediaItems.length / ITEMS_PER_PAGE));
     const pageItems = useMemo(() => {
@@ -68,25 +125,39 @@ function CategoryGallery() {
         }
     }, [currentPage, totalPages]);
 
-    const openModal = (item) => {
-        setSelectedMedia(item);
-    };
+    const openItem = (item) => setSearchParams({ video: itemKey(item) });
 
-    const closeModal = () => {
-        setSelectedMedia(null);
-    };
+    const closeModal = useCallback(() => {
+        setSearchParams({}, { replace: true });
+    }, [setSearchParams]);
+
+    const moveModal = useCallback((step) => {
+        if (openIndex === null) return;
+        const next = (openIndex + step + mediaItems.length) % mediaItems.length;
+        setSearchParams({ video: itemKey(mediaItems[next]) }, { replace: true });
+    }, [mediaItems, openIndex, setSearchParams]);
 
     return (
         <>
             <div>
-                <h1 className="text-white text-3xl font-semibold mb-6 text-center">
-                    {category?.name || "Categoría no encontrada"}
-                </h1>
-                {category?.description ? (
-                    <p className="text-center text-neutral-300 max-w-2xl mx-auto mb-8 px-4">
-                        {category.description}
-                    </p>
-                ) : null}
+                <header className="mx-auto mb-12 max-w-3xl px-4 text-center">
+                    {copy ? (
+                        <p className="mb-4 text-xs uppercase tracking-[0.25em] text-amber-200/80">{name}</p>
+                    ) : null}
+                    <h1 className="text-balance text-3xl font-semibold leading-tight text-white md:text-5xl">
+                        {copy?.headline || category?.name || (loading ? "Portafolio" : "Categoría no encontrada")}
+                    </h1>
+                    {copy || category?.description ? (
+                        <p className="mx-auto mt-5 max-w-2xl text-pretty text-neutral-300 md:text-lg">
+                            {copy?.intro || category.description}
+                        </p>
+                    ) : null}
+                    {category ? (
+                        <div className="mt-7">
+                            <WhatsAppButton href={whatsappLink}>Escríbame por WhatsApp</WhatsAppButton>
+                        </div>
+                    ) : null}
+                </header>
                 {loading ? (
                     <p className="text-center text-neutral-400">Cargando galería...</p>
                 ) : null}
@@ -129,37 +200,35 @@ function CategoryGallery() {
                         </div>
                     </div>
                 ) : null}
-                <div className="columns-2 sm:columns-3 md:columns-4 gap-4 px-4 space-y-4">
-                    {pageItems.map((item, index) => (
-                        <motion.div
+                {/* Filas centradas: si la última no se llena, no quedan huecos a un lado. */}
+                <div className="flex flex-wrap justify-center gap-3 md:gap-4 [--cols:2] sm:[--cols:3] md:[--cols:4] xl:[--cols:5] [--gap:0.75rem] md:[--gap:1rem]">
+                    {pageItems.map((item) => (
+                        <button
                             key={item.id}
-                            layoutId={`media-${item.id}`}
-                            className="w-full overflow-hidden rounded-lg cursor-pointer break-inside-avoid relative"
-                            onClick={() => openModal(item)}
+                            type="button"
+                            onClick={() => openItem(item)}
+                            aria-label={`${item.type === "video" ? "Ver video" : "Ver foto"}${item.title ? `: ${item.title}` : ""}`}
+                            className="group relative aspect-[9/16] w-[calc((100%-(var(--cols)-1)*var(--gap))/var(--cols)-0.5px)] overflow-hidden rounded-2xl bg-neutral-950 text-left"
                         >
-                            {item.type === 'video' ? (
-                                <>
-                                    <SmartImage
-                                        src={item.thumbnail || category.cover || "/images/Otras.jpg"}
-                                        alt={item.title || `Thumbnail para ${item.src}`}
-                                        className="w-full h-auto object-cover transition-transform duration-300 hover:scale-105"
-                                    sizes="(min-width: 768px) 25vw, 50vw"
-                                    loading="lazy"
-                                    />
-                                    <div className="absolute inset-0 flex items-center justify-center bg-black/20 pointer-events-none">
-                                        <PlayIcon />
-                                    </div>
-                                </>
-                            ) : (
-                                <SmartImage
-                                    src={item.src}
-                                    alt={item.title || category.name}
-                                    className="w-full h-auto object-cover transition-transform duration-300 hover:scale-105"
-                                    sizes="(min-width: 768px) 25vw, 50vw"
-                                    loading="lazy"
-                                />
-                            )}
-                        </motion.div>
+                            <SmartImage
+                                src={(item.type === "video" ? item.thumbnail || item.categoryCover : item.src) || "/images/Otras.jpg"}
+                                alt=""
+                                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                sizes="(min-width: 1280px) 18vw, (min-width: 768px) 22vw, 45vw"
+                                loading="lazy"
+                            />
+                            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
+                            {item.type === "video" ? (
+                                <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                                    <PlayIcon />
+                                </span>
+                            ) : null}
+                            {item.title ? (
+                                <span className="absolute inset-x-3 bottom-3 block text-sm font-medium leading-snug text-white first-letter:uppercase md:text-base">
+                                    {item.title}
+                                </span>
+                            ) : null}
+                        </button>
                     ))}
                 </div>
                 {!loading && totalPages > 1 ? (
@@ -189,48 +258,24 @@ function CategoryGallery() {
                         })}
                     </div>
                 ) : null}
+                {category ? (
+                    <section className="mx-auto mb-8 mt-16 max-w-2xl px-4 text-center">
+                        <h2 className="mb-6 text-balance text-2xl font-semibold text-white md:text-3xl">
+                            {copy?.closing || "¿Hablamos de su proyecto?"}
+                        </h2>
+                        <WhatsAppButton href={whatsappLink}>Escríbame por WhatsApp</WhatsAppButton>
+                    </section>
+                ) : null}
             </div>
 
-            <AnimatePresence>
-                {selectedMedia && (
-                    <motion.div
-                        className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        onClick={closeModal}
-                    >
-                        {selectedMedia.type === 'video' ? (
-                            <motion.video
-                                layoutId={`media-${selectedMedia.id}`}
-                                src={selectedMedia.src}
-                                className="w-auto max-w-full h-auto max-h-full rounded-lg shadow-lg"
-                                controls
-                                autoPlay
-                                onClick={(e) => e.stopPropagation()}
-                                transition={{
-                                    type: "spring",
-                                    stiffness: 260,
-                                    damping: 20
-                                }}
-                            />
-                        ) : (
-                            <motion.img
-                                layoutId={`media-${selectedMedia.id}`}
-                                src={selectedMedia.src}
-                                alt={selectedMedia.title || "Zoomed"}
-                                className="w-auto max-w-full h-auto max-h-full rounded-lg shadow-lg"
-                                onClick={(e) => e.stopPropagation()}
-                                transition={{
-                                    type: "spring",
-                                    stiffness: 260,
-                                    damping: 20
-                                }}
-                            />
-                        )}
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            <Lightbox
+                items={mediaItems}
+                index={openIndex}
+                onClose={closeModal}
+                onMove={moveModal}
+                whatsapp={contact?.whatsapp}
+                shareUrl={shareUrl}
+            />
         </>
     );
 }

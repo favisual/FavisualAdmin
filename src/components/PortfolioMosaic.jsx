@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FaArrowLeft, FaArrowRight, FaPlay, FaWhatsapp } from "react-icons/fa";
+import { FaArrowLeft, FaArrowRight, FaLink, FaPlay, FaWhatsapp } from "react-icons/fa";
 import { useGallery } from "../context/GalleryContext";
 import SmartImage from "./SmartImage";
 import { buildWhatsAppLink } from "../utils/whatsapp";
@@ -232,8 +232,18 @@ function HoverPreview({ item, from, target, aspect, onAspect, onOpen, onEnter, o
   );
 }
 
-function Lightbox({ items, index, onClose, onMove, whatsapp }) {
+export function Lightbox({ items, index, onClose, onMove, whatsapp, shareUrl }) {
   const item = index === null ? null : items[index];
+  const [copiedUrl, setCopiedUrl] = useState("");
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedUrl(shareUrl);
+    } catch {
+      window.prompt("Copie este enlace:", shareUrl);
+    }
+  };
 
   useEffect(() => {
     if (!item) {
@@ -317,6 +327,16 @@ function Lightbox({ items, index, onClose, onMove, whatsapp }) {
                 Quiero algo así
               </a>
             </div>
+            {shareUrl ? (
+              <button
+                type="button"
+                onClick={copyLink}
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-white transition hover:bg-white/20"
+              >
+                <FaLink aria-hidden="true" />
+                <span aria-live="polite">{copiedUrl === shareUrl ? "Enlace copiado" : "Copiar enlace de este video"}</span>
+              </button>
+            ) : null}
           </div>
 
           {items.length > 1 ? (
