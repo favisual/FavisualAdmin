@@ -17,6 +17,10 @@ const COPIES = {
   "1797452217458": "dani-1.mp4",
   "1797451792426": "valeria-2.mp4",
   "1797452246164": "dani-2.mp4",
+  "1797453239672": "saint-theory.mp4",
+  "1797452960351": "tulia-2.mp4",
+  "1785690616851": "juan-pablo.mp4",
+  "1797450886151": "caro-1.mp4",
 };
 
 export function playableVideo(src) {
