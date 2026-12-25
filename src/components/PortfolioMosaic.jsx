@@ -4,6 +4,7 @@ import { FaArrowLeft, FaArrowRight, FaLink, FaPlay, FaWhatsapp } from "react-ico
 import { useGallery } from "../context/GalleryContext";
 import SmartImage from "./SmartImage";
 import { buildWhatsAppLink } from "../utils/whatsapp";
+import { playableVideo } from "../utils/videos";
 
 const COLUMNS = 4;
 
@@ -208,7 +209,7 @@ function HoverPreview({ item, from, target, aspect, onAspect, onOpen, onEnter, o
 
       {isVideo ? (
         <video
-          src={item.src}
+          src={playableVideo(item.src)}
           muted
           loop
           autoPlay
@@ -290,7 +291,7 @@ export function Lightbox({ items, index, onClose, onMove, whatsapp, shareUrl }) 
             {item.type === "video" ? (
               <video
                 key={item.id}
-                src={item.src}
+                src={playableVideo(item.src)}
                 poster={item.thumbnail || undefined}
                 className="max-h-[72vh] w-auto max-w-full rounded-2xl shadow-2xl"
                 controls
